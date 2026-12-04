@@ -8,7 +8,11 @@
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://eliteofficial.in/og-image.jpg</image:loc>
-      <image:title>Vishal Gurjar — Elite Vishal</image:title>
+      <image:title>Elite Family — official hub of Elite Vishal</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://eliteofficial.in/icon-512.png</image:loc>
+      <image:title>Elite Family logo</image:title>
     </image:image>
   </url>
 </urlset>

@@ -1,228 +1,191 @@
-# eliteofficial.in — Personal Hub
+# Elite Family — eliteofficial.in
 
-Vishal Gurjar ka personal page. Yahan sab websites, social links aur team accounts.
+Official hub of **Elite Family**, founded by Vishal Gurjar (Elite Vishal).
 
-Live target: **https://eliteofficial.in**
+Live: **https://eliteofficial.in**
 
 ---
 
-## Naya setup kya hai
+## Design
 
-| Pehle | Ab |
+- **Light cream theme** — `#fffdf6` page, soft yellow sections `#fff9e8`
+- **Fonts** — Plus Jakarta Sans (headings) + Inter (body)
+- **Green accent** — `#128c4a`
+- **No logo on the page** — sirf text "Elite Family"
+- **Favicon** — chhota "EF" mark (black rounded square, green letters)
+
+---
+
+## Welcome intro
+
+```
+Page load (cream screen)
+   ↓
+"WELCOME TO"   — green, letterspaced (0.10s)
+   ↓
+"Elite Family" — big title (0.22s)
+   ↓
+"एलीट फैमिली में आपका स्वागत है" — Hindi line (0.38s)
+   ↓
+Green progress line grows (0.60s → 2.1s)
+   ↓
+Overlay fades out at 2.4s
+```
+
+- Smooth, no fireworks
+- Click anywhere or press Esc to skip
+- Ek session mein ek baar (`sessionStorage`)
+- `prefers-reduced-motion` → intro skip
+
+Band karna: `assets/app.js` mein `setTimeout(closeIntro, 2400)` hata do.
+
+---
+
+## Sections
+
+| Section | Content |
 |---|---|
-| `eliteofficial.in` → EliteURL shortener | `eliteofficial.in` → **personal hub** (ye site) |
-| — | `url.eliteofficial.in` → **EliteURL shortener** (naya subdomain) |
-| `eliteofficial.in/Ab123X` → short link | `eliteofficial.in/Ab123X` → **redirect** → `url.eliteofficial.in/Ab123X` |
-
-Purane short links **kaam karte rahenge** — `functions/[[path]].js` unhe shortener par bhej deta hai.
-
----
-
-## ORDER — kis order mein karna hai
-
-### STEP 1 — Shortener ko naya subdomain do (5 min, koi downtime nahi)
-
-```
-Cloudflare → Workers & Pages → eliteurlshort
-   ↓
-Custom domains tab
-   ↓
-[Set up a custom domain]
-   ↓
-url.eliteofficial.in
-   ↓
-[Continue] → [Activate]
-```
-
-Ab **dono** domain shortener par kaam karenge:
-- `eliteofficial.in` (purana)
-- `url.eliteofficial.in` (naya)
-
-**⚠️ Is step par `eliteofficial.in` mat hatao abhi.**
+| Header | Elite logo + "Elite Family" + nav + Telegram |
+| Hero | Logo avatar, "Elite Family", byline, tagline, 5 socials, 3 stats |
+| About | Who we are + founder + chips |
+| Websites | 4 cards — EliteURL, EliteInsta (World's First), Elite WhatsApp, Snapchat Elite |
+| Team | 5 members |
+| Contact | WhatsApp Channel, Telegram, Instagram, Email |
+| FAQ | 5 questions (accordion) |
+| Footer | Links + disclaimer |
 
 ---
 
-### STEP 2 — Shortener ka base URL badlo (code)
+## Links
 
-Shortener ke `_worker.js` mein jahan short link banta hai, wahan domain badlo:
-
-```js
-// pehle
-const BASE = 'https://eliteofficial.in';
-// ab
-const BASE = 'https://url.eliteofficial.in';
-```
-
-Aur `wrangler.toml` / variables mein `SHORT_DOMAIN` ho to wo bhi.
-
-Iske baad naye links `url.eliteofficial.in/Ab123X` format mein banenge.
+| Platform | URL |
+|---|---|
+| Instagram | instagram.com/vishaalelite |
+| Telegram | t.me/elitevishal |
+| WhatsApp Channel | whatsapp.com/channel/0029VbCpVuD8qIzsotDaxS0o |
+| GitHub | github.com/elitevishal |
+| Email | 1elitevishal3191@gmail.com |
+| EliteURL | url.eliteofficial.in |
+| EliteInsta | eliteinsta.vercel.app |
+| Elite WhatsApp | elitewhatsapp.eliteofficial.in |
+| Snapchat Elite | elitesnap.eliteofficial.in |
+| Vitthal Patidar | instagram.com/untoldelite |
+| Master Bits | instagram.com/elitebitsx |
+| Elite Lucky | instagram.com/eliteluckyy |
+| Elite Brother | t.me/elitebroooo |
 
 ---
 
-### STEP 3 — Hub site deploy karo (10 min)
+## Domain structure
 
-**Repo banao:**
-```
-https://github.com/new
-Name: EliteHub
-Visibility: Public
-☐ Add a README file (untick)
-```
+| URL | Kya |
+|---|---|
+| `eliteofficial.in` | Elite Family hub |
+| `eliteofficial.in/Ab123X` | 302 → `url.eliteofficial.in/Ab123X` |
+| `url.eliteofficial.in` | EliteURL shortener |
+| `elitewhatsapp.eliteofficial.in` | Elite WhatsApp |
+| `elitesnap.eliteofficial.in` | Snapchat Elite |
 
-**Files upload:**
+---
+
+## Deploy
+
 ```
 https://github.com/elitevishal/EliteHub/upload/main
-```
-
-**Cloudflare Pages:**
-```
-https://dash.cloudflare.com/?to=/:account/pages/new/provider/github
    ↓
-Repo: elitevishal/EliteHub
+23 files upload (assets/ + functions/ sameth)
    ↓
-Project name:     elite-hub
-Branch:           main
-Framework preset: None
-Build command:    (khaali)
-Output directory: .
+Commit changes → auto deploy
    ↓
-[Save and Deploy]
-```
-
-Test: `elite-hub.pages.dev`
-
----
-
-### STEP 4 — eliteofficial.in ko hub par shift karo
-
-**4a. Shortener se purana domain hatao:**
-```
-Workers & Pages → eliteurlshort
-   ↓
-Custom domains → eliteofficial.in
-   ↓
-⋯ → Remove
-```
-
-**4b. Hub par add karo:**
-```
-Workers & Pages → elite-hub
-   ↓
-Custom domains → [Set up a custom domain]
-   ↓
-eliteofficial.in
-   ↓
-[Activate]
-```
-
-**⚠️ 4a aur 4b ke beech mein site down rahegi (1-2 min).** Normal hai.
-
----
-
-### STEP 5 — Test
-
-```
-https://eliteofficial.in              → hub page
-https://eliteofficial.in/Ab123X       → redirect → url.eliteofficial.in/Ab123X
-https://url.eliteofficial.in/Ab123X   → shortener (ad steps)
-https://elitewhatsapp.eliteofficial.in → WhatsApp site
-https://elitesnap.eliteofficial.in     → Snapchat site
+Cloudflare → Purge cache
 ```
 
 ---
 
-## Team members add karna
+## Animations (13)
 
-`index.html` mein `.team` section dhundo:
+| # | Kya |
+|---|---|
+| 1 | Welcome intro (title + Hindi line + progress) |
+| 2 | Fade-up reveal (har section) |
+| 3 | Stagger (cards ek-ek karke) |
+| 4 | Gradient shimmer on "Family" |
 
-```html
-<div class="team">
-  <a class="member reveal" href="LINK">
-    <span class="av">V</span>
-    <div><b>Naam</b><span>Role</span></div>
-  </a>
-  ...
-</div>
-```
 
-Naya member add karne ke liye ek aur `<a class="member">` block copy-paste karo.
+| 7 | Header shrink on scroll |
+| 8 | Kicker slide-in |
+| 9 | Heading underline grow |
+| 10 | Button shine sweep |
+| 11 | Card icon float (hover) |
+| 12 | Stat counter (0 → 4 / 5 / 2) |
+| 13 | Hero glow drift |
 
-`.av` mein ek letter (initial) daalo. Colour apne aap gradient rahega.
-
----
-
-## Naya website add karna
-
-`index.html` mein `.sites` section:
-
-```html
-<a class="site reveal" href="https://example.com/" target="_blank" rel="noopener">
-  <span class="si"><svg>...</svg></span>
-  <div>
-    <b>Site ka naam</b>
-    <span>Ek line description</span>
-    <span class="url">example.eliteofficial.in</span>
-  </div>
-  <svg class="arrow">...</svg>
-</a>
-```
-
----
-
-## Short-link redirect kaise kaam karta hai
-
-`functions/[[path]].js`:
-
-```
-Request: eliteofficial.in/Ab123X
-   ↓
-Path "/Ab123X" short-code pattern se match hua
-   ↓
-302 redirect → url.eliteofficial.in/Ab123X
-   ↓
-Shortener ad steps dikhata hai
-```
-
-Static files (`/assets/*`, `/favicon.ico`, `/og-image.jpg`, etc.)
-`_routes.json` ke `exclude` mein hain — unpar function nahi chalta.
-
-**Naya page add karoge** (jaise `/about`) to `_routes.json` ke
-`exclude` mein `/about` daal dena, warna wo bhi redirect ho jayega.
+Sab `prefers-reduced-motion` respect karte hain.
 
 ---
 
 ## SEO
 
-- Title 78 chars, description 158 chars
-- Schema: Person, WebSite, ProfilePage, ItemList
-- OG + Twitter cards, hreflang
-- sitemap.xml, robots.txt
-- Icons: favicon.ico, favicon.svg, 32/192/512, apple-touch
+```
+Title:       59 chars
+Description: 156 chars
+Schema:      7 types
+  ✓ Organization · Person · WebSite · WebPage
+  ✓ BreadcrumbList · ItemList · FAQPage (5 Q)
+Meta:        OG + Twitter + hreflang (en, en-in, hi)
+Share:       og-image.jpg 1200×630 — Elite logo + "Elite Family"
+robots.txt:  WhatsApp / Telegram / Twitter / Facebook allowed
+sitemap.xml: image extension
+```
 
-### Google Search Console
+### Search Console
 
 ```
 https://search.google.com/search-console
-   ↓
-Add property → https://eliteofficial.in/
-   ↓
-Verify → Sitemaps → sitemap.xml submit
+   → Add property → https://eliteofficial.in/
+   → Sitemaps → sitemap.xml submit
 ```
+
+---
+
+## Edit
+
+**Team member** — `index.html` → `.team`:
+```html
+<a class="member reveal" href="LINK">
+  <span class="av">V</span>
+  <div><b>Naam</b><span>Role</span></div>
+  <svg class="go" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+</a>
+```
+
+**Website card** — `.sites` section. Icon colour inline:
+```html
+<a class="site" style="--ic:#128c4a;--ic-bg:#eaf7ef;--ic-line:#c8e8d5" href="...">
+```
+
+**Colours** — `assets/style.css` → `:root`
 
 ---
 
 ## Files
 
 ```
-index.html              hub page
-assets/style.css        styling
-assets/app.js           reveal + progress
-functions/[[path]].js   short-link redirect
-_routes.json            function kahan chale
-_headers                cache + security
+index.html               hub page
+assets/style.css         styling + 13 animations
+assets/app.js            intro, reveal, counter, FAQ
+functions/[[path]].js    short-link redirect
+_routes.json / _headers
 robots.txt / sitemap.xml / site.webmanifest
 404.html
-favicon.ico / favicon.svg / favicon-32.png
-icon-192.png / icon-512.png / apple-touch-icon.png
-og-image.jpg
+favicon.ico / favicon-32.png
+icon-96.png / icon-192.png / icon-512.png / apple-touch-icon.png
+og-image.jpg             1200×630
+wrangler.jsonc / .assetsignore
 ```
+
+---
+
+## Disclaimer
+
+Elite apps are independent, unofficial builds. Not affiliated with Instagram, WhatsApp or Snap Inc.

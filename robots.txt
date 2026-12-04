@@ -3,5 +3,18 @@ Allow: /
 
 Disallow: /assets/
 
+# Social crawlers
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: WhatsApp
+Allow: /
+
+User-agent: TelegramBot
+Allow: /
+
 Sitemap: https://eliteofficial.in/sitemap.xml
 Host: eliteofficial.in
