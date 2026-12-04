@@ -1,5 +1,20 @@
 {
   "version": 1,
-  "include": ["/*"],
-  "exclude": ["/assets/*", "/favicon.ico", "/favicon.svg", "/favicon-32.png", "/icon-96.png", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png", "/og-image.jpg", "/site.webmanifest", "/robots.txt", "/sitemap.xml", "/404.html"]
+  "include": [
+    "/*"
+  ],
+  "exclude": [
+    "/favicon.ico",
+    "/favicon.svg",
+    "/favicon-32.png",
+    "/icon-96.png",
+    "/icon-192.png",
+    "/icon-512.png",
+    "/apple-touch-icon.png",
+    "/og-image.jpg",
+    "/site.webmanifest",
+    "/robots.txt",
+    "/sitemap.xml",
+    "/404.html"
+  ]
 }
