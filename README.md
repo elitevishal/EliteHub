@@ -12,7 +12,7 @@ Live: **https://eliteofficial.in**
 - **Hero card** — big rounded panel with a soft gold glow and a light wave at the bottom
 - **Floating white stat cards** overlapping the hero card
 - **Pill top bar** — glass blur, rounded, dark CTA
-- **Fonts** — Sora (headings, 300–800 variable) + Inter (body, 300–700 variable), both **base64 embedded**
+- **Fonts** — **Retolia** (titles) + **Denora** (accents) + **Inter** (body), all **base64 embedded**
 - **No logo images** — sirf text "Elite Family"
 
 ---
@@ -154,3 +154,16 @@ wrangler.jsonc / .assetsignore
 ## Disclaimer
 
 Elite apps are independent, unofficial builds. Not affiliated with Instagram, WhatsApp or Snap Inc.
+
+---
+
+## ⚠️ Font license
+
+Retolia aur Denora **demo/personal-use** fonts hain (slideshootype.com).
+Readme kehta hai: **"PERSONAL USE ONLY. NO COMMERCIAL USE ALLOWED."**
+
+Ye site commercial hai (EliteURL earning, APK distribution).
+Commercial license chahiye hogi:
+
+- Retolia: https://slideshootype.com/retolia-modern-retro-serif-font/
+- Denora:   https://slideshootype.com/denora-serif-font/
