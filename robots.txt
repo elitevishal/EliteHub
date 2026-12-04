@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+Disallow: /assets/
+
+Sitemap: https://eliteofficial.in/sitemap.xml
+Host: eliteofficial.in
